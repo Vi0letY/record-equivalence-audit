@@ -1,0 +1,11 @@
+{
+  "key": ["sample_id", "time"],
+  "key_source": "示例工单 §1，样品编号与时间联合唯一。编号去首尾空格并转大写",
+  "normalize": {"sample_id": ["strip", "upper"]},
+  "value": "concentration",
+  "unit": "unit",
+  "target": "mg/L",
+  "factors": {"mg/L": "1", "μg/L": "0.001"},
+  "unit_source": "示例字典 §2，浓度统一为 mg/L，1 mg/L 等于 1000 μg/L",
+  "protected": ["NT", "ND", "-999"]
+}

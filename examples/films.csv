@@ -1,0 +1,6 @@
+plate,point,value,u,old_value,old_unit
+AA,1,0.25,µm,1,µm
+AA,1,2500,Å,1,µm
+AA,2,300,nm,1,µm
+B,1,-9.0,nm,2,µm
+B,1,-9E0,Å,2,µm

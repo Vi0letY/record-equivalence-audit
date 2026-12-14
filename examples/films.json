@@ -1,0 +1,14 @@
+{
+  "text_bindings": {
+    "select": {"before":"本次采用《","after":"》。"},
+    "heading": "## ",
+    "fields": {
+      "key": {"before":"同一位置由 ","after":" 唯一标识。","sep":" 和 "},
+      "value": {"before":"测量列为 ","after":"，单位列为 ","inline":true},
+      "unit": {"before":"，单位列为 ","after":"。","inline":true},
+      "target": {"before":"统一单位为 ","after":"。"},
+      "factors": {"before":"换算依据为 ","after":"。","sep":"；"},
+      "numeric_missing": {"before":"缺失码按数值判定为 ","after":"。"}
+    }
+  }
+}

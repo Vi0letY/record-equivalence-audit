@@ -1,0 +1,14 @@
+{
+  "key": ["sample_id", "time"],
+  "key_source": "示例工单 §1，样品编号与时间联合唯一",
+  "value": "concentration",
+  "unit": "unit",
+  "target": "mg/L",
+  "factors": {"mg/L": "1", "μg/L": "0.001"},
+  "unit_source": "示例字典 §2，浓度统一为 mg/L，1 mg/L 等于 1000 μg/L",
+  "rounding": {
+    "mode": "half_up",
+    "step_column": "step",
+    "source": "示例导出约定 §3，按每行原单位步长四舍五入，恰好一半时向远离零的方向取整"
+  }
+}
