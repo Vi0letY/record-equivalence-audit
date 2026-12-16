@@ -13,7 +13,7 @@ from pathlib import Path
 import schema
 import text_rules
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 UNIQUE, SAME, CONFLICT, REVIEW = STATES = ("无重复", "等价重复", "数值冲突", "无法判断")
 OPS = {"strip": str.strip, "upper": str.upper, "lower": str.lower}
 NUM = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
@@ -42,6 +42,12 @@ def present(x):
     return isinstance(x, str) and bool(x.strip())
 
 
+def suspect(text):
+    """Flag nonprinting storage artifacts. Never silently drop them from a key."""
+    return any(ch in "\ufffd\ufeff\u200b\u2060" or ord(ch) < 32 or 127 <= ord(ch) <= 159
+               for ch in text)
+
+
 def strings(x):
     return isinstance(x, list) and all(present(a) for a in x)
 
@@ -58,7 +64,7 @@ def unique_object(pairs):
 def validate(c):
     allowed = {"key", "key_source", "normalize", "key_missing", "value", "unit",
                "fixed_unit", "target", "factors", "unit_source", "protected", "rounding",
-               "numeric_missing", "missing_source", "protected_match", "unrelated_units"}
+               "numeric_missing", "missing_source", "protected_match", "unrelated_units", "qc"}
     if not isinstance(c, dict) or set(c) - allowed:
         raise ValueError("规则应为对象，请检查未知配置项")
     keys = c.get("key", [])
@@ -97,6 +103,18 @@ def validate(c):
         f = number(raw)
         if f is None or f <= 0 or (symbol == c.get("target") and f != 1):
             raise ValueError(f"无效的单位乘数 {symbol}，目标单位乘数必须为 1")
+    if "qc" in c:
+        q = c["qc"]
+        if (not isinstance(q, dict) or set(q) - {"min", "max", "integer", "source"}
+                or not present(q.get("source")) or not present(c.get("target"))
+                or type(q.get("integer", False)) is not bool
+                or not ("min" in q or "max" in q or q.get("integer"))):
+            raise ValueError("qc 需要依据、目标单位和至少一项明确条件")
+        for kind in ("min", "max"):
+            if kind in q and number(q[kind]) is None:
+                raise ValueError("qc 界限须为有限十进制字符串")
+        if "min" in q and "max" in q and number(q["min"]) > number(q["max"]):
+            raise ValueError("qc 上下限颠倒")
     if "rounding" in c:
         r = c["rounding"]
         if not isinstance(r, dict) or set(r) - {"mode", "step_column", "source"}:
@@ -110,6 +128,8 @@ def get_key(row, c):
     values = []
     for name in keys:
         v = row.get(name, "")
+        if suspect(v):
+            return None, f"主键 {name} 含可疑编码或控制字符，需核对原件"
         missing = c.get("key_missing", {}).get(name, [])
         if not present(v) or v in missing:
             return None, f"主键缺失 {name}"
@@ -124,6 +144,8 @@ def get_key(row, c):
 def measure(row, c, out, numeric_missing):
     raw = row.get(c.get("value"), "")
     unit = row.get(c.get("unit"), c.get("fixed_unit", ""))
+    if suspect(raw) or suspect(unit):
+        return None, "数值或单位含可疑编码或控制字符，需核对原件"
     errors = []
     x = number(raw)
     token = raw if c.get("protected_match") == "exact" else raw.strip()
@@ -147,6 +169,16 @@ def measure(row, c, out, numeric_missing):
         return None, "。".join(errors)
     f = number(c["factors"][unit])
     y = x * f
+    q = c.get("qc", {})
+    violations = []
+    if "min" in q and y < number(q["min"]):
+        violations.append("低于下限 " + q["min"])
+    if "max" in q and y > number(q["max"]):
+        violations.append("高于上限 " + q["max"])
+    if q.get("integer") and y != y.to_integral_value():
+        violations.append("不满足整数约束")
+    if violations:
+        return None, f"QC 待确认，候选值 {fmt(y)} {c['target']} " + "、".join(violations)
     out.update(normalized_value=fmt(y), normalized_unit=c["target"], factor=fmt(f))
     if "rounding" not in c:
         return (y, y, True, True), ""
@@ -154,7 +186,7 @@ def measure(row, c, out, numeric_missing):
     if r.get("mode") != "half_up" or not present(r.get("source")) or not present(r.get("step_column")):
         return None, "舍入约定不完整或不支持"
     step = number(row.get(r["step_column"]))
-    if step is None or step <= 0 or x % step != 0:
+    if step is None or suspect(row[r["step_column"]]) or step <= 0 or x % step != 0:
         return None, "舍入步长缺失、无效或与记录不符"
     half = step * f / 2
     lo, hi = y - half, y + half
@@ -209,7 +241,7 @@ def audit(rows, c, issues=()):
                  reason="。".join(dict.fromkeys(t for t in [problem, issue] if t)))
         m["rule_source"] = " | ".join(t for t in (c.get("key_source"), c.get("unit_source"),
                                                   c.get("rounding", {}).get("source"),
-                                                  c.get("missing_source")) if present(t))
+                                                  c.get("missing_source"), c.get("qc", {}).get("source")) if present(t))
         if key is not None:
             buckets[key].append(m)
             m["normalized_key"] = json.dumps(key, ensure_ascii=False)
@@ -268,7 +300,7 @@ def prepare(data, rules, delimiter=",", dictionary=None, order=None):
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), delimiter=delimiter, strict=True)
     header = next(reader, [])
     extra = ["audit_" + k for k in FIELDS]
-    if (not header or not all(present(h) for h in header) or len(header) != len(set(header))
+    if (not header or not all(present(h) and not suspect(h) for h in header) or len(header) != len(set(header))
             or set(extra).intersection(header)):
         raise ValueError("表头为空、重复或与审查字段重名")
     check = schema.inspect(header,c,paths)

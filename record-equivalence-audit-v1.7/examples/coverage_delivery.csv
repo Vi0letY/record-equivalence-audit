@@ -1,0 +1,5 @@
+sheet,row,metric,rid,raw,raw_unit
+T,1,mass,001,0,g
+T,1,length,001,NA,cm
+T,2,mass,002,1.20,g
+T,2,length,002,2.0,cm

@@ -1,0 +1,15 @@
+{
+  "case_id": "SC06",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "artifacts",
+      "sources",
+      "uncertainty",
+      "change_log"
+    ],
+    "properties": {}
+  }
+}

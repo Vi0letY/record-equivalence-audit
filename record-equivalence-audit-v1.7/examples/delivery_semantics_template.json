@@ -1,0 +1,53 @@
+{
+  "case_id": "synthetic-aggregate",
+  "approved_result_sha256": "REPLACE_WITH_SHA256_OF_YOUR_VERIFIED_RESULT",
+  "basis": "Independent synthetic final order: keep row number, metric, original identifier and measurement, plus normalized result in target unit and status; preserve original order.",
+  "header": [
+    "原行",
+    "指标",
+    "标识",
+    "原值",
+    "原单位",
+    "规范值",
+    "规范单位",
+    "状态"
+  ],
+  "delimiter": "\t",
+  "identity": {
+    "row": "原行",
+    "metric": "指标"
+  },
+  "order": "upstream",
+  "columns": [
+    {
+      "column": "标识",
+      "meaning": "source_raw",
+      "source_column": "id"
+    },
+    {
+      "column": "原值",
+      "meaning": "source_raw",
+      "source_column": "v"
+    },
+    {
+      "column": "原单位",
+      "meaning": "source_raw",
+      "source_column": "u"
+    },
+    {
+      "column": "规范值",
+      "meaning": "normalized_value",
+      "null_token": "未确认",
+      "compare": "exact_text"
+    },
+    {
+      "column": "规范单位",
+      "meaning": "normalized_unit",
+      "null_token": "未确认"
+    },
+    {
+      "column": "状态",
+      "meaning": "status"
+    }
+  ]
+}

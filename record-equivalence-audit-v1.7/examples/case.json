@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-aggregate",
+  "output_contract": {
+    "type": "object",
+    "required": ["case_id", "records", "counts", "sources", "uncertainty", "status", "change_log"],
+    "properties": {
+      "status": {"enum": ["ok", "review", "empty"]},
+      "records": {
+        "type": "array",
+        "items": {"type": "object", "required": ["row", "metric", "raw", "value", "status", "reason"],
+                  "properties": {"row": {"type": "integer"}, "value": {"type": ["string", "null"]}}}
+      },
+      "change_log": {"type": "object", "required": ["input_rows", "metric_records", "imputed"]}
+    }
+  }
+}

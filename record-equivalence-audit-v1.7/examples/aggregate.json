@@ -1,0 +1,20 @@
+{
+  "layout": "long",
+  "metric_column": "metric",
+  "partition_source": "合成工单 §1 按 metric 原文分区，各区分别审查 id。",
+  "metrics": {
+    "质量": {
+      "key": ["id"], "key_source": "合成工单 §1",
+      "value": "v", "unit": "u", "target": "mg",
+      "factors": {"mg": "1", "g": "1000"}, "unit_source": "合成字典 §2",
+      "qc": {"min": "0", "max": "1000", "source": "合成字典 §2，单位 mg，闭区间"}
+    },
+    "计数": {
+      "key": ["id"], "key_source": "合成工单 §1",
+      "value": "v", "unit": "u", "target": "个",
+      "factors": {"个": "1"}, "unit_source": "合成字典 §3",
+      "numeric_missing": ["-999"], "missing_source": "合成字典 §3",
+      "qc": {"integer": true, "min": "0", "source": "合成字典 §3，非负整数"}
+    }
+  }
+}

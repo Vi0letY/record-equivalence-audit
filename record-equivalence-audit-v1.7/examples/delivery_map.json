@@ -1,0 +1,36 @@
+{
+  "delimiter": "\t",
+  "columns": [
+    {
+      "name": "原行",
+      "path": [
+        "row"
+      ]
+    },
+    {
+      "name": "指标",
+      "path": [
+        "metric"
+      ]
+    },
+    {
+      "name": "标识",
+      "path": [
+        "raw",
+        "id"
+      ]
+    },
+    {
+      "name": "规范值",
+      "path": [
+        "value"
+      ]
+    },
+    {
+      "name": "状态",
+      "path": [
+        "status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "S06-synthetic-TIFF",
+  "file_name": "demo.tiff",
+  "format": "TIFF",
+  "width_mm": 76.2,
+  "height_mm": 50.8,
+  "dpi": 300,
+  "mode": "RGB",
+  "compression": "lzw",
+  "transparent": false,
+  "max_bytes": 2000000
+}

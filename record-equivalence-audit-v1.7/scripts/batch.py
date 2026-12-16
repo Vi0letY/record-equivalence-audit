@@ -7,6 +7,8 @@ from decimal import DecimalException
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import contract
+
 from audit import CONFLICT, REVIEW, VERSION, counts, present, run, prepare, unique_object
 
 
@@ -112,6 +114,7 @@ def collect(folder, name, value_field, compact):
     rules = read_json(folder/"rules.json")
     refs = [rules.get(k) for k in ("key_source", "unit_source", "missing_source")]
     refs.append(rules.get("rounding", {}).get("source"))
+    refs.append(rules.get("qc", {}).get("source"))
     source = dict(table=name, evidence=folder.name, rules=meta["sources"][1],
                   target=rules.get("target"), references=[v for v in refs if present(v)],
                   status=meta["status"], input_sha256=meta["sha256"]["source.csv"],
@@ -147,8 +150,10 @@ def generate(tables, dest, case_id, field="value", compact=False, dictionary=Non
     return report
 
 
-def verify(tables, dest, case_id, field="value", compact=False, delivery=None, dictionary=None, order=None):
+def verify(tables, dest, case_id, field="value", compact=False, delivery=None, dictionary=None, order=None,
+           case=None):
     """Replay against the declared external inputs, not just their stored snapshots."""
+    require(case is None or delivery is not None, "--case 须与 --delivery 一起使用")
     with TemporaryDirectory() as tmp:
         expected = Path(tmp)/"expected"
         report = generate(tables, expected, case_id, field, compact, dictionary,order)
@@ -157,6 +162,8 @@ def verify(tables, dest, case_id, field="value", compact=False, delivery=None, d
                 rel = path.relative_to(expected)
                 require(path.read_bytes() == (dest/rel).read_bytes(), f"复算不一致 {rel}")
         if delivery is not None:
+            if case is not None:
+                contract.validate(contract.read(case), contract.read(delivery))
             actual = read_json(delivery)
             require(isinstance(actual,dict), "外层交付必须是 JSON 对象")
             for key, value in report.items():
@@ -176,7 +183,10 @@ def main():
     p.add_argument("--value-field", default="value")
     p.add_argument("--compact", action="store_true")
     p.add_argument("--delivery", type=Path)
+    p.add_argument("--case", type=Path)
     args = p.parse_args()
+    if args.case and (args.action != "verify" or not args.delivery):
+        p.error("--case 仅用于 verify --delivery")
     params = (args.table, args.dest, args.case_id, args.value_field, args.compact)
     try:
         if args.action == "inspect":
@@ -197,7 +207,8 @@ def main():
                 p.error("--delivery 仅用于 verify")
             report = generate(*params,dictionary=args.dictionary,order=args.order)
         else:
-            report = verify(*params, delivery=args.delivery, dictionary=args.dictionary, order=args.order)
+            report = verify(*params, delivery=args.delivery, dictionary=args.dictionary, order=args.order,
+                            case=args.case)
     except (OSError, ValueError, csv.Error, DecimalException, RuntimeError) as e:
         p.error(f"批次未通过，勿交付残缺输出。{e}")
     print(json.dumps(dict(action=args.action,version=VERSION,counts=report["counts"])))

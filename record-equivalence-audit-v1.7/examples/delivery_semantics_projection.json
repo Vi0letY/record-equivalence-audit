@@ -1,0 +1,58 @@
+{
+  "columns": [
+    {
+      "name": "原行",
+      "path": [
+        "row"
+      ]
+    },
+    {
+      "name": "指标",
+      "path": [
+        "metric"
+      ]
+    },
+    {
+      "name": "标识",
+      "path": [
+        "raw",
+        "id"
+      ]
+    },
+    {
+      "name": "原值",
+      "path": [
+        "raw",
+        "v"
+      ]
+    },
+    {
+      "name": "原单位",
+      "path": [
+        "raw",
+        "u"
+      ]
+    },
+    {
+      "name": "规范值",
+      "path": [
+        "value"
+      ],
+      "null": "未确认"
+    },
+    {
+      "name": "规范单位",
+      "path": [
+        "unit"
+      ],
+      "null": "未确认"
+    },
+    {
+      "name": "状态",
+      "path": [
+        "status"
+      ]
+    }
+  ],
+  "delimiter": "\t"
+}

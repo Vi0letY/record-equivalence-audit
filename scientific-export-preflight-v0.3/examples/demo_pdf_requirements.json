@@ -1,0 +1,10 @@
+{
+  "case_id": "S06-synthetic-PDF",
+  "format": "PDF",
+  "file_name": "demo.pdf",
+  "width_mm": 76.2,
+  "height_mm": 50.8,
+  "embed_fonts": true,
+  "keep_vector": true,
+  "max_bytes": 2000000
+}

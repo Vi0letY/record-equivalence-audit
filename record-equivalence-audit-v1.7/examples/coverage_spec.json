@@ -1,0 +1,21 @@
+{
+  "sheets": {
+    "T": {
+      "file": "coverage_source.csv",
+      "basis": "合成示例工单：对两条原始记录分别检查质量和长度。",
+      "identity": {
+        "rid": "id"
+      },
+      "metrics": {
+        "mass": {
+          "raw": "mass",
+          "raw_unit": "mu"
+        },
+        "length": {
+          "raw": "length",
+          "raw_unit": "lu"
+        }
+      }
+    }
+  }
+}
