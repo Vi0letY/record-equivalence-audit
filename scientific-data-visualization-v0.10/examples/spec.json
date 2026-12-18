@@ -1,0 +1,23 @@
+{
+  "case_id": "SC06",
+  "title": "Calibration repeatability",
+  "layout": "one_column",
+  "x": {
+    "column": "time",
+    "label": "Time",
+    "unit": "us"
+  },
+  "y": {
+    "column": "signal",
+    "label": "Signal",
+    "unit": "mV"
+  },
+  "group": {
+    "column": "group",
+    "label": "Series",
+    "labels": {
+      "A": "Independent calibration under low humidity A",
+      "B": "Independent calibration under low humidity B"
+    }
+  }
+}

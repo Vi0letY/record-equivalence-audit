@@ -1,0 +1,11 @@
+id,group,val,pair
+before1,before,0.1,1
+after1,after,0.2,1
+before2,before,0.2,2
+after2,after,0.3,2
+before3,before,0.3,3
+after3,after,0.4,3
+before4,before,0.4,4
+after4,after,0.5,4
+before5,before,0.5,5
+after5,after,0.6,5

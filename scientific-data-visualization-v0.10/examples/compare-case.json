@@ -1,0 +1,8 @@
+{
+  "case_id": "EX10",
+  "output_contract": {
+    "type": "object",
+    "required": ["case_id", "status", "main_result", "sources", "uncertainty", "change_log", "artifacts"],
+    "properties": {"artifacts":{"type":"array","contains":{"const":"figure.svg"}}}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "case_id": "EX10", "input_format": "csv", "row_id": "sample",
+  "group": {"column": "site", "label": "site", "labels": {"A": "Lab A", "B": "Lab B"}},
+  "measures": [{"column": "reading", "label": "Amplitude", "unit": "mV", "missing": ["NA"]}],
+  "width_mm": 85, "min_pt": 6
+}

@@ -1,0 +1,26 @@
+{
+  "source_type": "csv",
+  "design": "independent",
+  "value": "signal",
+  "group": "group",
+  "groups": [
+    "A",
+    "B"
+  ],
+  "unit": "mV",
+  "record_key": [
+    "id"
+  ],
+  "missing_numeric": [
+    -999
+  ],
+  "duplicate_policy": "drop_exact",
+  "outlier_rule": "tukey_flag_only",
+  "contrasts": [
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "diagnostics": "none"
+}

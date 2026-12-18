@@ -1,0 +1,24 @@
+{
+  "source_type": "csv",
+  "design": "paired",
+  "pair_key": "pair",
+  "value": "val",
+  "group": "group",
+  "unit": "mV",
+  "record_key": [
+    "id"
+  ],
+  "groups": [
+    "after",
+    "before"
+  ],
+  "missing_numeric": [],
+  "duplicate_policy": "reject",
+  "contrasts": [
+    [
+      "after",
+      "before"
+    ]
+  ],
+  "diagnostics": "none"
+}

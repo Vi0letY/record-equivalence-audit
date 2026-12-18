@@ -1,0 +1,28 @@
+{
+  "profile": "source-mapped-scatter-delivery-v1",
+  "case_sha256": "f07c24d0134914a5eae33877f05816d595c34ca0925e8d16a8e6e5717b08e33d",
+  "task_sha256": "b38408f1bf726cec16d08f8b1c6f80873fdd7da627cd2c30aec77bc14fc5ade2",
+  "source_sha256": "e559c41db32a500b598a4a1f1611838ce671b4b7f759593330bb73f283e7102e",
+  "contract_mode": "object-required",
+  "required_result_fields": [
+    "/case_id",
+    "/status",
+    "/sources",
+    "/uncertainty",
+    "/change_log"
+  ],
+  "required_artifacts": [],
+  "replay": {
+    "spec": "binding.json",
+    "scripts": [
+      "chart.py",
+      "preview_png.py"
+    ],
+    "instructions": "REPLAY.md"
+  },
+  "png": {
+    "width_mm": 85,
+    "dpi": 300,
+    "min_pt": 6
+  }
+}
